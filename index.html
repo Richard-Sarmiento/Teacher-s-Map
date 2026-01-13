@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher's Map | Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="main-container">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-icon">TM</div>
+            <h3>Teacher's Map</h3>
+        </div>
+        <p class="sidebar-label">ACTIVE PROFILES</p>
+        <div id="teacherProfiles"></div>
+    </aside>
+
+    <main class="content">
+        <button id="sidebarToggle" class="toggle-btn">☰ Menu</button>
+        <header class="top-bar">
+            <div class="page-info">
+                <h2>School Building Dashboard</h2>
+                <p id="currentDateTime">Monitoring 16 Academic Rooms</p>
+            </div>
+        </header>
+        <div class="grid" id="roomGrid"></div>
+    </main>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="roomTitle">Room Configuration</h3>
+            <span class="close-x" onclick="closeModal()" style="cursor:pointer; float:right;">&times;</span>
+        </div>
+        <div class="form-body">
+            <div class="input-grid">
+                <div class="field full"><label>Teacher Name</label><input id="teacher"></div>
+                <div class="field full"><label>Subject</label><input id="subject"></div>
+                <div class="field">
+                    <label>Day</label>
+                    <select id="day" multiple>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Friday">Friday</option>
+                    </select>
+                </div>
+                <div class="field"><label>Section</label><select id="section"><option value="G11">G11</option><option value="G12">G12</option></select></div>
+                <div class="field"><label>Start Time</label><input id="startTime" type="time"></div>
+                <div class="field"><label>End Time</label><input id="endTime" type="time"></div>
+            </div>
+            <div class="button-group">
+                <button class="btn save-btn" onclick="saveSchedule()">Add Schedule</button>
+                <button class="btn absent-btn" onclick="toggleAbsent()">Mark/Unmark Absent</button>
+            </div>
+            <label class="list-label">Weekly Schedules</label>
+            <div id="scheduleList"></div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+  import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAil30UaodMkzxYbaygCHbOdp8B9Pn",
+    authDomain: "teacher-s-map.firebaseapp.com",
+    projectId: "teacher-s-map",
+    storageBucket: "teacher-s-map.appspot.com",
+    messagingSenderId: "728868995528",
+    appId: "1:728868995528:web:76017fcc209011dd5",
+    databaseURL: "https://teacher-s-map-default-rtdb.firebaseio.com"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  // Gawing global para sa script.js
+  window.fb = { db, ref, set, onValue };
+</script>
+<script src="script.js"></script>
+</body>
+</html>
